@@ -1,49 +1,99 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Interactive rating component: pick a score from 1 to 5, submit it and see a thank-you state. A Frontend Mentor challenge solution."
+    />
 
-  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
-  
-  <title>Frontend Mentor | Interactive rating component</title>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;700&display=swap"
+    />
+    <link rel="stylesheet" href="./build/css/main.css" />
 
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  <style>
-    .attribution { font-size: 0.6875rem; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
-</head>
-<body>
+    <title>Frontend Mentor | Interactive rating component</title>
+  </head>
+  <body>
+    <main class="card">
+      <form class="rating" id="rating-form" novalidate>
+        <div class="badge">
+          <img src="./images/icon-star.svg" alt="" width="17" height="16" />
+        </div>
 
-  <!-- Rating state start -->
+        <h1 class="card__title">How did we do?</h1>
+        <p class="card__text" id="rating-intro">
+          Please let us know how we did with your support request. All feedback
+          is appreciated to help us improve our offering!
+        </p>
 
-  How did we do?
+        <fieldset class="rating__group" aria-describedby="rating-intro">
+          <legend class="visually-hidden">
+            Rate our support from 1 (lowest) to 5 (highest)
+          </legend>
+          <ul class="rating__options">
+            <li>
+              <input class="visually-hidden" type="radio" name="rating" id="rating-1" value="1" />
+              <label class="rating__option" for="rating-1">1</label>
+            </li>
+            <li>
+              <input class="visually-hidden" type="radio" name="rating" id="rating-2" value="2" />
+              <label class="rating__option" for="rating-2">2</label>
+            </li>
+            <li>
+              <input class="visually-hidden" type="radio" name="rating" id="rating-3" value="3" />
+              <label class="rating__option" for="rating-3">3</label>
+            </li>
+            <li>
+              <input class="visually-hidden" type="radio" name="rating" id="rating-4" value="4" />
+              <label class="rating__option" for="rating-4">4</label>
+            </li>
+            <li>
+              <input class="visually-hidden" type="radio" name="rating" id="rating-5" value="5" />
+              <label class="rating__option" for="rating-5">5</label>
+            </li>
+          </ul>
+        </fieldset>
 
-  Please let us know how we did with your support request. All feedback is appreciated 
-  to help us improve our offering!
+        <button class="button" type="submit">Submit</button>
+      </form>
 
-  1 2 3 4 5
+      <section class="thanks" aria-labelledby="thanks-title" hidden>
+        <img
+          class="thanks__illustration"
+          src="./images/illustration-thank-you.svg"
+          alt=""
+          width="162"
+          height="108"
+        />
+        <p class="thanks__pill">
+          You selected <span id="selected-rating">0</span> out of 5
+        </p>
+        <h2 class="card__title" id="thanks-title" tabindex="-1">Thank you!</h2>
+        <p class="card__text">
+          We appreciate you taking the time to give a rating. If you ever need
+          more support, don’t hesitate to get in touch!
+        </p>
+      </section>
+    </main>
 
-  Submit
-
-  <!-- Rating state end -->
-
-  <!-- Thank you state start -->
-
-  You selected <!-- Add rating here --> out of 5
-
-  Thank you!
-
-  We appreciate you taking the time to give a rating. If you ever need more support, 
-  don’t hesitate to get in touch!
-
-  <!-- Thank you state end -->
-
-  
-  <footer class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
-  </footer>
-</body>
+    <footer class="attribution">
+      <p>
+        Challenge by
+        <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+        Coded by
+        <a href="https://github.com/Avi-E-Koenig">Avi Koenig</a>.
+      </p>
+    </footer>
+  </body>
 </html>

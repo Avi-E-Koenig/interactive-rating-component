@@ -1,0 +1,48 @@
+@use "tokens" as *;
+
+.thanks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: center;
+
+  // The heading and its paragraph sit closer together than the rest
+  .card__title {
+    margin-block-end: -0.5rem;
+  }
+
+  @media (min-width: $tablet) {
+    gap: 2rem;
+    width: min(100%, 21.25rem); // 340px text column, as in the design
+    margin-inline: auto;
+
+    .card__title {
+      margin-block-end: -1rem;
+    }
+  }
+}
+
+.thanks__illustration {
+  width: 9rem; // 144px
+  height: auto;
+
+  @media (min-width: $tablet) {
+    width: 10.125rem; // 162px
+  }
+}
+
+.thanks__pill {
+  // 32px tall with the 24px line height; about 168px wide on mobile
+  padding: 0.25rem 0.75rem;
+  border-radius: 1.40625rem;
+  background-color: $grey-900;
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+  color: $orange-500;
+
+  @media (min-width: $tablet) {
+    padding-inline: 1.1875rem; // 193px wide pill on desktop
+    font-size: 0.9375rem;
+  }
+}

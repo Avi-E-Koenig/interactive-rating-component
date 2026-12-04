@@ -1,0 +1,46 @@
+@use "tokens" as *;
+
+.card {
+  // 327px card with a 24px gutter on a 375px screen
+  width: min(100% - 3rem, 20.4375rem);
+  min-height: 22.5rem; // 360px
+  margin-inline: auto;
+  display: grid;
+  align-items: center;
+  padding: 1.5rem;
+  border-radius: 0.9375rem;
+  background: radial-gradient(
+    ellipse 100% 100% at 50% 0,
+    $card-top,
+    $card-bottom
+  );
+
+  @media (min-width: $tablet) {
+    width: 25.75rem; // 412px
+    min-height: 26rem; // 416px
+    padding: 2rem 1.90625rem; // 351px content column, as in the design
+    border-radius: 1.875rem;
+  }
+}
+
+.card__title {
+  font-size: 1.5rem;
+  font-weight: $bold;
+  line-height: 1.25;
+  color: $white;
+
+  @media (min-width: $tablet) {
+    font-size: 1.75rem;
+  }
+}
+
+.card__text {
+  font-size: 0.875rem;
+  line-height: 1.5714; // 22px
+  color: $grey-500;
+
+  @media (min-width: $tablet) {
+    font-size: 0.9375rem;
+    line-height: 1.6; // 24px
+  }
+}
