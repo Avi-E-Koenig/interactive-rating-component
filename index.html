@@ -21,6 +21,7 @@
       href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;700&display=swap"
     />
     <link rel="stylesheet" href="./build/css/main.css" />
+    <script type="module" src="./build/js/main.js"></script>
 
     <title>Frontend Mentor | Interactive rating component</title>
   </head>
@@ -66,6 +67,7 @@
         </fieldset>
 
         <button class="button" type="submit">Submit</button>
+        <p class="visually-hidden" id="rating-status" role="status"></p>
       </form>
 
       <section class="thanks" aria-labelledby="thanks-title" hidden>
@@ -76,10 +78,15 @@
           width="162"
           height="108"
         />
-        <p class="thanks__pill">
+        <p class="thanks__pill" id="thanks-summary">
           You selected <span id="selected-rating">0</span> out of 5
         </p>
-        <h2 class="card__title" id="thanks-title" tabindex="-1">Thank you!</h2>
+        <h2
+          class="card__title"
+          id="thanks-title"
+          tabindex="-1"
+          aria-describedby="thanks-summary"
+        >Thank you!</h2>
         <p class="card__text">
           We appreciate you taking the time to give a rating. If you ever need
           more support, don’t hesitate to get in touch!
