@@ -1,107 +1,127 @@
-# Frontend Mentor - Interactive rating component
+# Frontend Mentor - Interactive rating component solution
 
-![Design preview for the Interactive rating component coding challenge](./preview.jpg)
+This is a solution to the [Interactive rating component challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/interactive-rating-component-koxpeBUmI). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-## Welcome! 👋
+## Table of contents
 
-Thanks for checking out this front-end coding challenge.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [Running it locally](#running-it-locally)
+  - [Decisions the design left open](#decisions-the-design-left-open)
+  - [What I learned](#what-i-learned)
+  - [What tripped me up](#what-tripped-me-up)
+  - [Accessibility checks](#accessibility-checks)
+  - [Continued development](#continued-development)
+  - [AI Collaboration](#ai-collaboration)
+- [Author](#author)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+## Overview
 
-**To do this challenge, you need a basic understanding of HTML, CSS and JavaScript.**
+A support-feedback card: pick a score from 1 to 5, submit it, and the card turns into a thank-you message that repeats the score. Built as part of Frontend Mentor's Introduction to web accessibility path, so it was planned and checked against WCAG 2.2 AA.
 
-## The challenge
+### The challenge
 
-Your challenge is to build out this interactive rating component and get it looking as close to the design as possible.
-
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
-
-Your users should be able to:
+Users should be able to:
 
 - View the optimal layout for the app depending on their device's screen size
 - See hover states for all interactive elements on the page
 - Select and submit a number rating
 - See the "Thank you" card state after submitting a rating
 
-### Want some support on the challenge? 
+### Screenshot
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+![Rating card at desktop width with 4 selected](./screenshot.jpg)
 
-## Where to find everything
+<img src="./screenshot-mobile-thanks.jpg" alt="The thank-you state on a 375px phone: You selected 4 out of 5" width="375">
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design. 
+### Links
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`. 
+- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
+- Repository URL: [github.com/Avi-E-Koenig/interactive-rating-component](https://github.com/Avi-E-Koenig/interactive-rating-component)
+- Live Site URL: [avi-e-koenig.github.io/interactive-rating-component](https://avi-e-koenig.github.io/interactive-rating-component/)
 
-If you would like the Figma design file to gain experience using professional tools and build more accurate projects faster, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+## My process
 
-You will find all the required assets in the `/images` folder. The assets are already optimized.
+Colours, type, spacing and the option states (regular, hover, selected) come from the Figma file and its component sheet. Element positions were compared with the Figma frames at 375px and 1440px, in both states, and match within 2px.
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+### Built with
 
-## Using AI coding assistants
+- Semantic HTML5: a `<form>` whose numbers are native radio buttons in a `<fieldset>`, a real submit `<button>`, and a thank-you `<section>` shown with `hidden`
+- Sass (modules and tokens)
+- TypeScript in strict mode, compiled to an ES module, with no framework
+- Overpass from Google Fonts
+- GitHub Actions to build and deploy to GitHub Pages
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+### Running it locally
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+The compiled CSS and JS go to `build/`, which the supplied `.gitignore` already ignores, so build them first. Browsers block ES modules on `file://`, so it needs a local server:
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+```bash
+npm ci
+npm run build
+npm run serve
+```
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+### Decisions the design left open
 
-## Building your project
+- **Submitting without a rating changes nothing on screen.** The design has no error state. A visually hidden `role="status"` line says "Please select a rating from 1 to 5." and focus moves to the first number.
+- **A selected number stays white while hovered**, so the choice never disappears under the pointer.
+- **Hover colours only apply on devices that can hover** (`@media (hover: hover)`), so a tap on a phone doesn't leave a number orange.
+- **SUBMIT uses the bold, widely spaced style at every size.** Figma's desktop frame uses SemiBold with tight spacing, but the starter JPGs and Figma's mobile frame use bold with 1.87px spacing.
+- **Added: a focus ring** in the design's orange, and a short colour transition when `prefers-reduced-motion` allows it.
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+### What I learned
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+**Native radios give the keyboard behaviour for free.** Tab reaches the group once, the arrow keys move and select, and Enter submits the form. The inputs are hidden visually but stay in the accessibility tree; the circles are their `<label>`s, styled from the input's state:
 
-## Deploying your project
+```scss
+:checked + .rating__option {
+  background-color: $white;
+  color: $grey-900;
+}
+```
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+**The thank-you heading reads the score out.** After submit, focus moves to the "Thank you!" heading (`tabindex="-1"`). It has `aria-describedby` pointing at the "You selected 4 out of 5" pill, so a screen reader announces both together, even though the pill comes first on screen.
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+**One lookup helper instead of null checks.** `getElement()` throws if the markup is missing an element, so TypeScript knows every element exists and the handlers need no `!` or `?.`:
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+```ts
+function getElement<T extends HTMLElement>(selector: string): T {
+  const element = document.querySelector<T>(selector);
+  if (!element) throw new Error(`Missing element: ${selector}`);
+  return element;
+}
+```
 
-## Create a custom `README.md`
+### What tripped me up
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+- **Safari's focus ring disappeared.** WebKit stops matching `:focus-visible` on a radio once the arrow keys move the selection, so keyboard users lost the ring after the first move. The radios use `:focus` instead; the cost is that the ring also shows after a mouse click on a number.
+- **The numbers overflowed with large text.** At 320px with the browser text size at 200%, the row was 22px wider than the card. Each circle now takes `max(2rem, min(42px, a fifth of the row minus the gaps))`, and the row wraps only if even 32px circles don't fit.
+- **Text spacing inside the pill.** Making "You selected 4 out of 5" a grid to centre it split the text and the number into separate grid items, stacked. A fixed line height and padding give the same 32px pill.
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+### Accessibility checks
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+- Every text colour in the design passes WCAG AA; the lowest is 5.06:1 (dark text on the orange hover). The orange focus ring is 6.17:1 against the card.
+- Keyboard only, in Chromium, Firefox and WebKit: Tab to the numbers, arrow keys to choose, Enter to submit, focus lands on "Thank you!".
+- A sweep from 320px to 1920px, landscape phones, 200% and 400% zoom, and 200% text: no overflow or hidden controls.
+- The circles never shrink below 32px, above the 24px minimum target size (WCAG 2.5.8).
 
-## Submitting your solution
+### Continued development
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+- Test with a real screen reader (NVDA and VoiceOver), not only in scripted checks. The testing lesson in this path comes next.
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+### AI Collaboration
 
-## Sharing your solution
+I used [Claude Code](https://claude.com/claude-code) as a pair programmer:
 
-There are multiple places you can share your solution:
+- I chose the stack and the calls the design left open. Claude read the values and states from the Figma file and drafted the markup, Sass, TypeScript and this README.
+- Scripted checks compared the build with the Figma frames, ran the keyboard and mouse flows in three browser engines, and swept screen sizes, zoom and text size.
 
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community). 
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+## Author
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
-
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
-
-## Got feedback for us?
-
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
-
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
-
-**Have fun building!** 🚀
+- Frontend Mentor - [@Avi-E-Koenig](https://www.frontendmentor.io/profile/Avi-E-Koenig)
+- GitHub - [@Avi-E-Koenig](https://github.com/Avi-E-Koenig)
