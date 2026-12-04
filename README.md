@@ -40,7 +40,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
+- Solution URL: [Interactive rating component on Frontend Mentor](https://www.frontendmentor.io/solutions/interactive-rating-with-native-radios-sass-and-typescript-wcag-aa-xwy3CvFa-o)
 - Repository URL: [github.com/Avi-E-Koenig/interactive-rating-component](https://github.com/Avi-E-Koenig/interactive-rating-component)
 - Live Site URL: [avi-e-koenig.github.io/interactive-rating-component](https://avi-e-koenig.github.io/interactive-rating-component/)
 
