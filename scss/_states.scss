@@ -1,0 +1,39 @@
+@use "tokens" as *;
+
+// Hover colours come from the Figma component sheet. They only apply on
+// devices that can hover, so a tap on a phone doesn't leave a number orange.
+@media (hover: hover) {
+  .rating__option:hover {
+    background-color: $orange-500;
+    color: $grey-900;
+  }
+
+  .button:hover {
+    background-color: $white;
+  }
+}
+
+// Selected wins over hover, so the chosen number stays white
+:checked + .rating__option {
+  background-color: $white;
+  color: $grey-900;
+}
+
+// Not in the design: a visible focus ring for keyboard users (WCAG 2.4.7).
+// Orange on the card is 6.17:1, above the 3:1 that 1.4.11 asks for.
+// Radios use :focus, not :focus-visible: WebKit stops matching :focus-visible
+// once the arrow keys move the selection, so Safari users lost the ring.
+:focus + .rating__option,
+.button:focus-visible {
+  outline: 2px solid $orange-500;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rating__option,
+  .button {
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+}
